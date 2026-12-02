@@ -39,6 +39,11 @@ import { UsersModule } from './users/users.module.js';
 
         // Ygeneri les tables automatiquement
         synchronize: true,
+        
+        // Bech MySQL ya9bel connexion locale avec recuperation de la cle publique RSA
+        extra: {
+          allowPublicKeyRetrieval: true,
+    },
       }),
     }),
 
