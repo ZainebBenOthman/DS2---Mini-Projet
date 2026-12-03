@@ -1,0 +1,25 @@
+info:
+  name: Modifier une pièce avec TECH (accès interdit)
+  type: http
+  seq: 16
+
+http:
+  method: PATCH
+  url: http://localhost:3000/parts/1
+  body:
+    type: json
+    data: |-
+      {
+        "stock": 50,
+        "price": 120
+      }
+  auth:
+    type: bearer
+    token: "{{tech_token}}"
+
+settings:
+  encodeUrl: true
+  timeout: 0
+  followRedirects: true
+  maxRedirects: 5
+  forwardAuthorizationHeader: false

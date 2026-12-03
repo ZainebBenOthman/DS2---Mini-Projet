@@ -1,0 +1,18 @@
+info:
+  name: Consulter le stock avec TECH
+  type: http
+  seq: 14
+
+http:
+  method: GET
+  url: http://localhost:3000/parts
+  auth:
+    type: bearer
+    token: "{{tech_token}}"
+
+settings:
+  encodeUrl: true
+  timeout: 0
+  followRedirects: true
+  maxRedirects: 5
+  forwardAuthorizationHeader: false

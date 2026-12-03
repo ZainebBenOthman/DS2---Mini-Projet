@@ -1,0 +1,25 @@
+info:
+  name: Modifier une piece avec ADMIN
+  type: http
+  seq: 9
+
+http:
+  method: PATCH
+  url: http://localhost:3000/parts/2
+  body:
+    type: json
+    data: |-
+      {
+        "stock": 35,
+        "price": 140
+      }
+  auth:
+    type: bearer
+    token: "{{admin_token}}"
+
+settings:
+  encodeUrl: true
+  timeout: 0
+  followRedirects: true
+  maxRedirects: 5
+  forwardAuthorizationHeader: false

@@ -1,0 +1,18 @@
+info:
+  name: Supprimer une piece avec ADMIN
+  type: http
+  seq: 10
+
+http:
+  method: DELETE
+  url: http://localhost:3000/parts/2
+  auth:
+    type: bearer
+    token: "{{admin_token}}"
+
+settings:
+  encodeUrl: true
+  timeout: 0
+  followRedirects: true
+  maxRedirects: 5
+  forwardAuthorizationHeader: false

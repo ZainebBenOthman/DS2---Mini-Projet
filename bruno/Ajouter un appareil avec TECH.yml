@@ -1,0 +1,26 @@
+info:
+  name: Ajouter un appareil avec TECH
+  type: http
+  seq: 18
+
+http:
+  method: POST
+  url: http://localhost:3000/devices
+  body:
+    type: json
+    data: |-
+      {
+        "serialNumber": "SN002",
+        "brand": "Apple",
+        "model": "iPhone 13"
+      }
+  auth:
+    type: bearer
+    token: "{{tech_token}}"
+
+settings:
+  encodeUrl: true
+  timeout: 0
+  followRedirects: true
+  maxRedirects: 5
+  forwardAuthorizationHeader: false
