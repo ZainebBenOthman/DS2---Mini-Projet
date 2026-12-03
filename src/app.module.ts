@@ -6,7 +6,8 @@ import { AppController } from './app.controller.js';
 import { AppService } from './app.service.js';
 import { AuthModule } from './auth/auth.module.js';
 import { UsersModule } from './users/users.module.js';
-
+import { PartsModule } from './parts/parts.module.js';
+import { DevicesModule } from './devices/devices.module.js';
 @Module({
   imports: [
     // Bech NestJS ya9ra les variables eli fel .env
@@ -48,7 +49,9 @@ import { UsersModule } from './users/users.module.js';
     }),
 
     UsersModule,
-    AuthModule,
+AuthModule,
+PartsModule,
+DevicesModule, 
   ],
 
   controllers: [AppController],
