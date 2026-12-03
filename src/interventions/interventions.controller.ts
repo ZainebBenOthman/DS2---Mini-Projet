@@ -12,10 +12,16 @@ import { Roles } from '../auth/decorators/roles.decorator.js';
 import { Role } from '../users/role.enum.js';
 import { CreateInterventionDto } from './dto/create-intervention.dto.js';
 import type { JwtPayload } from '../auth/jwt-payload.interface.js';
+import { InterventionsService } from './interventions.service.js';
 
 // Endpoint principal mta3 les interventions
 @Controller('interventions')
 export class InterventionsController {
+
+  // Ninjectiw el service bech nesta3mlou logique métier
+  constructor(
+    private readonly interventionsService: InterventionsService,
+  ) {}
 
   // Nesta3mlou POST bech ncréiw intervention jdida
   @Post()
@@ -25,7 +31,6 @@ export class InterventionsController {
 
   // Ken technicien ynajem ycréé intervention
   @Roles(Role.TECH)
-
   create(
     @Body() createInterventionDto: CreateInterventionDto,
     @Req() request: { user: JwtPayload },
@@ -34,10 +39,11 @@ export class InterventionsController {
     // Njibou ID mta3 technicien automatiquement mel JWT
     const technicianId = request.user.sub;
 
-    // Retour temporaire bech ntestiw les autorisations
-    return {
+    // N3aytou lel service bech nsajlou intervention
+    // Nverifiw stock, nna9sou stock w nbadelou statut
+    return this.interventionsService.create(
+      createInterventionDto,
       technicianId,
-      ...createInterventionDto,
-    };
+    );
   }
 }
