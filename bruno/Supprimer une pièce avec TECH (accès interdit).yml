@@ -1,0 +1,18 @@
+info:
+  name: Supprimer une pièce avec TECH (accès interdit)
+  type: http
+  seq: 17
+
+http:
+  method: DELETE
+  url: http://localhost:3000/parts/1
+  auth:
+    type: bearer
+    token: "{{tech_token}}"
+
+settings:
+  encodeUrl: true
+  timeout: 0
+  followRedirects: true
+  maxRedirects: 5
+  forwardAuthorizationHeader: false

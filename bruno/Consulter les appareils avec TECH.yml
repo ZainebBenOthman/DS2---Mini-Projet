@@ -1,0 +1,29 @@
+info:
+  name: Consulter les appareils avec TECH
+  type: http
+  seq: 19
+
+http:
+  method: GET
+  url: http://localhost:3000/devices
+  body:
+    type: json
+    data: |-
+      {
+        "id": 2,
+        "serialNumber": "IPHONE-TEST-001",
+        "brand": "Apple",
+        "model": "iPhone 13",
+        "status": "REPAIRING",
+        "grade": "NONE"
+      }
+  auth:
+    type: bearer
+    token: "{{tech_token}}"
+
+settings:
+  encodeUrl: true
+  timeout: 0
+  followRedirects: true
+  maxRedirects: 5
+  forwardAuthorizationHeader: false

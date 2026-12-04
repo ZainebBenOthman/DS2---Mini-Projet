@@ -1,0 +1,26 @@
+info:
+  name: Ajouter une piece avec ADMIN
+  type: http
+  seq: 8
+
+http:
+  method: POST
+  url: http://localhost:3000/parts
+  body:
+    type: json
+    data: |-
+      {
+        "name": "Écran OLED",
+        "stock": 10,
+        "price": 150
+      }
+  auth:
+    type: bearer
+    token: "{{admin_token}}"
+
+settings:
+  encodeUrl: true
+  timeout: 0
+  followRedirects: true
+  maxRedirects: 5
+  forwardAuthorizationHeader: false

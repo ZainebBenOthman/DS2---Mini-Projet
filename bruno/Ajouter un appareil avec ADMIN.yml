@@ -1,0 +1,26 @@
+info:
+  name: Ajouter un appareil avec ADMIN
+  type: http
+  seq: 11
+
+http:
+  method: POST
+  url: http://localhost:3000/devices
+  body:
+    type: json
+    data: |-
+      {
+        "serialNumber": "SN001",
+        "brand": "Samsung",
+        "model": "Galaxy S23"
+      }
+  auth:
+    type: bearer
+    token: "{{admin_token}}"
+
+settings:
+  encodeUrl: true
+  timeout: 0
+  followRedirects: true
+  maxRedirects: 5
+  forwardAuthorizationHeader: false

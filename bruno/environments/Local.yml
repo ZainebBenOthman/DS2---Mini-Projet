@@ -1,0 +1,17 @@
+name: Local
+variables:
+  - secret: true
+    name: tech_password
+    description: ""
+  - secret: true
+    name: admin_password
+    description: ""
+  - secret: true
+    name: admin2_password
+    description: ""
+  - secret: true
+    name: tech_token
+    description: ""
+  - secret: true
+    name: admin_token
+    description: ""

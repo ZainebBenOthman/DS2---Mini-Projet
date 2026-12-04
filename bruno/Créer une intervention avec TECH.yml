@@ -1,0 +1,27 @@
+info:
+  name: Créer une intervention avec TECH
+  type: http
+  seq: 21
+
+http:
+  method: POST
+  url: http://localhost:3000/interventions
+  body:
+    type: json
+    data: |-
+      {
+        "date": "2026-12-04",
+        "description": "Remplacement de l'écran OLED de l'iPhone",
+        "deviceId": 2,
+        "sparePartIds": [4]
+      }
+  auth:
+    type: bearer
+    token: "{{tech_token}}"
+
+settings:
+  encodeUrl: true
+  timeout: 0
+  followRedirects: true
+  maxRedirects: 5
+  forwardAuthorizationHeader: false

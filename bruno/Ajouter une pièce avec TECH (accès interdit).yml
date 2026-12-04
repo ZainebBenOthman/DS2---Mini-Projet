@@ -1,0 +1,26 @@
+info:
+  name: Ajouter une pièce avec TECH (accès interdit)
+  type: http
+  seq: 15
+
+http:
+  method: POST
+  url: http://localhost:3000/parts
+  body:
+    type: json
+    data: |-
+      {
+        "name": "Batterie Samsung",
+        "stock": 10,
+        "price": 80
+      }
+  auth:
+    type: bearer
+    token: "{{tech_token}}"
+
+settings:
+  encodeUrl: true
+  timeout: 0
+  followRedirects: true
+  maxRedirects: 5
+  forwardAuthorizationHeader: false
